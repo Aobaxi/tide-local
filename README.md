@@ -2,9 +2,13 @@
 
 把笔记、提示词和本地问答放在一个工作区里。选一份资料提问，回复下方可以展开模型实际收到的原文片段，再把有用的回答存成笔记。
 
+**[下载 Windows 源码包（ZIP）](https://github.com/Aobaxi/tide-local/releases/download/v1.0.0/tide-local.zip)** · [校验值与版本说明](https://github.com/Aobaxi/tide-local/releases/tag/v1.0.0)
+
+仅使用笔记时，安装 Node.js 24，解压后在含 package.json 的目录依次运行 npm ci 和 npm start，打开 http://127.0.0.1:18436/ 。首次安装依赖需要联网。文件导入另需 Python，本地问答另需 Ollama 和模型。
+
 面向 Windows 单人使用。界面由 Node.js 在本机提供，浏览器访问 `http://127.0.0.1:18436/`。不装模型也能使用项目、搜索、收藏、笔记和提示词。
 
-## 启动
+## 启动并启用文件导入
 
 建议使用 Node.js 24、Python 3.12 和近期版本的 Edge 或 Chrome。在仓库根目录运行下列命令。
 

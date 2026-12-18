@@ -2,15 +2,19 @@
 
 把笔记、提示词和本地问答放在一个工作区里。选一份资料提问，回复下方可以展开模型实际收到的原文片段，再把有用的回答存成笔记。
 
-**[下载 Windows 源码包（ZIP）](https://github.com/Aobaxi/tide-local/releases/download/v1.0.0/tide-local.zip)** · [校验值与版本说明](https://github.com/Aobaxi/tide-local/releases/tag/v1.0.0)
+**[下载 Windows 离线启动包（ZIP）](https://github.com/Aobaxi/tide-local/releases/download/v1.1.0/tide-local.zip)** · [校验值与版本说明](https://github.com/Aobaxi/tide-local/releases/tag/v1.1.0)
 
-仅使用笔记时，安装 Node.js 24，解压后在含 package.json 的目录依次运行 npm ci 和 npm start，打开 http://127.0.0.1:18436/ 。首次安装依赖需要联网。文件导入另需 Python，本地问答另需 Ollama 和模型。
+![Tide 工作台，输入框已附上周五读书会笔记，准备询问房间号](docs/workbench.png)
+
+*示例笔记「周五读书会」已附在输入框上方。发送前可以核对笔记标题。*
+
+安装 Node.js 24 后，完整解压上方的 `tide-local.zip`。在包含 `server.cjs` 的目录运行 `node server.cjs`，再打开 [本地工作台](http://127.0.0.1:18436/)。启动包已附笔记功能所需的 JS 依赖，不需要联网安装。文件导入另需 Python，本地问答另需 Ollama 和模型。
 
 面向 Windows 单人使用。界面由 Node.js 在本机提供，浏览器访问 `http://127.0.0.1:18436/`。不装模型也能使用项目、搜索、收藏、笔记和提示词。
 
-## 启动并启用文件导入
+## 从源码安装或启用文件导入
 
-建议使用 Node.js 24、Python 3.12 和近期版本的 Edge 或 Chrome。在仓库根目录运行下列命令。
+建议使用 Node.js 24、Python 3.12 和近期版本的 Edge 或 Chrome。从源码运行时，在仓库根目录执行下列命令。使用离线启动包时可跳过第一行。
 
 ```powershell
 npm ci
@@ -41,7 +45,11 @@ ollama pull qwen2.5:3b
 | `OLLAMA_MODELS` | 指向包含 manifests 和 blobs 的模型目录。默认使用用户目录下的 .ollama/models。 |
 | `TIDE_PAUSE_APPS` | 填写逗号分隔的进程文件名。发送问题时检测到其中任意程序正在运行，就暂停本次推理。默认留空。 |
 
-用一条笔记就能检查引用效果。新建笔记并写入“读书会周五在 317 室举行”，选择「引用到对话」，提问“读书会在哪个房间？”。核对答复后展开「本次引用」，检查原文是否准确。
+在知识库新建笔记「周五读书会」，写入“读书会周五在 317 室举行”。保存后打开笔记，选「引用到对话」，再发送问题“读书会在哪个房间？”
+
+![Tide 模拟问答，答复为 317 室，回复下方有本次引用入口](docs/note-chat.png)
+
+*图中回复为模拟数据。* 点「本次引用 1」展开原文，核对房间号后，点「存为笔记」保留答案。
 
 ## 导入与检索
 
@@ -70,4 +78,8 @@ ollama pull qwen2.5:3b
 | `public/content.js` | 初始笔记和内置助手 |
 | `Tide.pyw` | 可选的 Windows 后台启动器，默认不打开浏览器 |
 
-海岸插画和助手图案由 ImageGen 生成。界面图标从已安装的 Lucide 依赖按需组装，Markdown 渲染使用 marked 和 DOMPurify。第三方组件与模型各自适用其发布条款。
+## 许可与来源
+
+自有代码采用 [MIT 许可证](LICENSE)。第三方组件沿用各自的许可。图片和演示素材不在自有代码授权范围内。
+
+海岸插画和助手图案由 ImageGen 生成。截图中的笔记与回答是演示数据。Windows 发布包附带 Lucide（ISC，部分图标来自 Feather）、marked（MIT）和 DOMPurify（MPL-2.0 或 Apache-2.0）的运行文件，各组件的许可证在 node_modules 对应子目录中。源码安装依赖由 package-lock.json 锁定。PDF 解析依赖 pypdf，问答依赖另行安装的 Ollama 和模型，均未打包。
